@@ -3,7 +3,7 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.forcurd.mapper.BorrowRecordMapper">
-    <select id="findById" resultType="BorrowRecord">
+    <select id="findById" resultType="com.example.forcurd.domain.entity.BorrowRecord">
         SELECT
             id,
             book_id,
@@ -16,5 +16,10 @@
             updated_at
         FROM borrow_records
         WHERE id = #{id}
+    </select>
+
+    <select id="countActiveByBookId" resultType="java.lang.Integer" parameterType="java.lang.Long">
+        SELECT COUNT(*) FROM borrow_records
+        WHERE book_id = #{id} AND status IN ('borrowed', 'overdue')
     </select>
 </mapper>

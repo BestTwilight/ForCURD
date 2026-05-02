@@ -30,11 +30,11 @@
         </where>
     </sql>
 
-    <insert id="addBook" parameterType="Book" useGeneratedKeys="true" keyProperty="id">
+    <insert id="addBook" parameterType="com.example.forcurd.domain.entity.Book" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO books (title, author, isbn, category, total_count, available_count)
         VALUES (#{title}, #{author}, #{isbn}, #{category}, #{totalCount}, #{availableCount})
     </insert>
-    <update id="updateBook" parameterType="Book">
+    <update id="updateBook" parameterType="com.example.forcurd.domain.entity.Book">
         UPDATE books
         <set>
             <if test="title != null">title = #{title},</if>
@@ -47,7 +47,12 @@
         WHERE id = #{id}
     </update>
 
-    <select id="findPage" resultType="Book">
+    <delete id="deleteBook" parameterType="java.lang.Long">
+        DELETE FROM books
+        WHERE id = #{id}
+    </delete>
+
+    <select id="findPage" resultType="com.example.forcurd.domain.entity.Book">
         SELECT
             <include refid="BookColumns"/>
         FROM books
@@ -55,7 +60,7 @@
         ORDER BY id DESC
     </select>
 
-    <select id="findById" resultType="Book">
+    <select id="findById" resultType="com.example.forcurd.domain.entity.Book">
         SELECT
             <include refid="BookColumns"/>
         FROM books

@@ -1,4 +1,4 @@
-﻿package com.example.forcurd.controller;
+package com.example.forcurd.controller;
 
 import com.example.forcurd.common.ApiResponse;
 import com.example.forcurd.domain.entity.Book;
@@ -7,6 +7,7 @@ import com.example.forcurd.dto.request.BookPageQuery;
 import com.example.forcurd.service.BookService;
 import com.github.pagehelper.PageInfo;
 import jakarta.validation.Valid;
+import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,16 +33,22 @@ public class BookController {
         return ApiResponse.success(bookService.addBook(request));
     }
 
-    /**
-     * 修改图书
-     */
     @PutMapping("/{id}")
-    public ApiResponse<Void> updateBook(@PathVariable Long id,@Valid @RequestBody BookCreateRequest request) {
+    public ApiResponse<Void> updateBook(@PathVariable Long id, @Valid @RequestBody BookCreateRequest request) {
         bookService.updateBook(id, request);
         return ApiResponse.success();
     }
 
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteBook(@PathVariable Long id) {
+        bookService.deleteBook(id);
+        return ApiResponse.success();
+    }
+
 }
+
+
+
 
 
 

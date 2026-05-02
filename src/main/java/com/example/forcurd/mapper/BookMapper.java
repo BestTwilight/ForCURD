@@ -19,4 +19,6 @@ public interface BookMapper {
     int addBook(Book book);
 
     int updateBook(Book book);
+
+    int deleteBook(@Param("id") Long id);
 }

@@ -6,9 +6,10 @@ import com.example.forcurd.domain.entity.Book;
 import com.example.forcurd.dto.request.BookCreateRequest;
 import com.example.forcurd.dto.request.BookPageQuery;
 import com.example.forcurd.mapper.BookMapper;
+import com.example.forcurd.mapper.BorrowRecordMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +23,9 @@ public class BookService {
     public BookService(BookMapper bookMapper) {
         this.bookMapper = bookMapper;
     }
+
+    @Autowired
+    private BorrowRecordMapper borrowRecordMapper;
 
     public PageInfo<Book> pageBooks(BookPageQuery query) {
         PageHelper.startPage(query.pageOrDefault(), query.sizeOrDefault());
@@ -76,8 +80,20 @@ public class BookService {
             if (rows == 0) {
                 throw new ResourceNotFoundException("book not found");
             }
-        } catch (Exception e) {
+        } catch (DuplicateKeyException exception) {
             throw new ResourceNotFoundException("book is already exists");
+        }
+    }
+
+    public void deleteBook(Long id) {
+
+        if (borrowRecordMapper.countActiveByBookId(id) > 0) {
+            throw new ResourceNotFoundException("有未归还的图书");
+        }
+
+        int rows = bookMapper.deleteBook(id);
+        if (rows == 0) {
+            throw new ResourceNotFoundException("未找到对应书籍");
         }
     }
 }
