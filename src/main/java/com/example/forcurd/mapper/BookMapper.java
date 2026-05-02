@@ -17,4 +17,6 @@ public interface BookMapper {
     Book findById(Long id);
 
     int addBook(Book book);
+
+    int updateBook(Book book);
 }

@@ -34,6 +34,18 @@
         INSERT INTO books (title, author, isbn, category, total_count, available_count)
         VALUES (#{title}, #{author}, #{isbn}, #{category}, #{totalCount}, #{availableCount})
     </insert>
+    <update id="updateBook" parameterType="Book">
+        UPDATE books
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="isbn != null">isbn = #{isbn},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="totalCount != null">total_count = #{totalCount},</if>
+            <if test="availableCount != null">available_count = #{availableCount},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
 
     <select id="findPage" resultType="Book">
         SELECT

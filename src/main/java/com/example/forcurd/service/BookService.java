@@ -8,6 +8,7 @@ import com.example.forcurd.dto.request.BookPageQuery;
 import com.example.forcurd.mapper.BookMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import jakarta.validation.Valid;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
@@ -55,5 +56,28 @@ public class BookService {
             throw new BusinessConflictException("isbn already exists");
         }
         return book.getId();
+    }
+
+    public void updateBook(Long id, BookCreateRequest request) {
+        if (request.availableCount() > request.totalCount()) {
+            throw new IllegalArgumentException("availableCount cannot be greater than totalCount");
+        }
+
+        Book book = new Book();
+        book.setId(id);
+        book.setTitle(request.title());
+        book.setAuthor(request.author());
+        book.setIsbn(request.isbn());
+        book.setCategory(request.category());
+        book.setTotalCount(request.totalCount());
+        book.setAvailableCount(request.availableCount());
+        try {
+            int rows = bookMapper.updateBook(book);
+            if (rows == 0) {
+                throw new ResourceNotFoundException("book not found");
+            }
+        } catch (Exception e) {
+            throw new ResourceNotFoundException("book is already exists");
+        }
     }
 }

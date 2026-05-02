@@ -1,4 +1,4 @@
-package com.example.forcurd.controller;
+﻿package com.example.forcurd.controller;
 
 import com.example.forcurd.common.ApiResponse;
 import com.example.forcurd.domain.entity.Book;
@@ -8,12 +8,7 @@ import com.example.forcurd.service.BookService;
 import com.github.pagehelper.PageInfo;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/books")
@@ -36,4 +31,21 @@ public class BookController {
     public ApiResponse<Long> addBook(@Valid @RequestBody BookCreateRequest request) {
         return ApiResponse.success(bookService.addBook(request));
     }
+
+    /**
+     * 修改图书
+     */
+    @PutMapping("/{id}")
+    public ApiResponse<Void> updateBook(@PathVariable Long id,@Valid @RequestBody BookCreateRequest request) {
+        bookService.updateBook(id, request);
+        return ApiResponse.success();
+    }
+
 }
+
+
+
+
+
+
+
