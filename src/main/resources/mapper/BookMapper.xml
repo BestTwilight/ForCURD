@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.forcurd.mapper.BookMapper">
+    <select id="findById" resultType="Book">
+        SELECT
+            id,
+            title,
+            author,
+            isbn,
+            category,
+            total_count,
+            available_count,
+            created_at,
+            updated_at
+        FROM books
+        WHERE id = #{id}
+    </select>
+</mapper>
