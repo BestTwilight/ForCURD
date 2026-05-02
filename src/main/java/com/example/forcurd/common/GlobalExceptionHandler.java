@@ -15,6 +15,18 @@ public class GlobalExceptionHandler {
         return ApiResponse.fail(400, exception.getMessage());
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiResponse<Void> handleResourceNotFound(ResourceNotFoundException exception) {
+        return ApiResponse.fail(404, exception.getMessage());
+    }
+
+    @ExceptionHandler(BusinessConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiResponse<Void> handleBusinessConflict(BusinessConflictException exception) {
+        return ApiResponse.fail(409, exception.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiResponse<Void> handleValidation(MethodArgumentNotValidException exception) {
